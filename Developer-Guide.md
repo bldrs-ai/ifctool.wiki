@@ -9,3 +9,27 @@ ifctool has 2 workspaces, ```lib``` and ```tool```.  Workspaces are a feature of
 
 ### Exports
 ```lib``` exports are defined in lib/src/index.js, which simply re-exports all top-level exports from lib/src/Ifc.js.  Maybe this should change to explicitly name exports for a more stable API.
+
+# NPM, Build & Test & Publish
+From within the lib directory:
+```
+npm pack --pack-destination ~
+```
+This will drop an archive file in your home directory, e.g.: ```~/bldrs-ai-ifclib-5.2.4.tgz```.  This can be used in your ```package.json``` with:
+```
+"@bldrs-ai/ifclib": "file:/Users/pablo/pm/Share/bldrs-ai-ifclib-5.2.3.tgz",
+```
+Note that ```npm``` allows a ```~``` path, while ```yarn``` requires more explicit paths; the example above is safe for me for both.
+
+Once the NPM is built and validated
+```
+npm publish --access public --tag beta
+```
+Then go to your client project, and switch the import to test the new version from its network host:
+```
+"@bldrs-ai/ifclib": "^5.2.3",
+```
+And finally tag as default latest:
+```
+npm dist-tag add @bldrs-ai/ifclib@5.2.3 latest
+```
