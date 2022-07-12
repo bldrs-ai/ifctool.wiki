@@ -13,7 +13,6 @@ ifctool has 2 workspaces, ```lib``` and ```tool```.  Workspaces are a feature of
 # NPM, Build & Test & Publish
 There are currently 4 locations where version is harcoded.  These are kept in sync manually [See issue](https://github.com/bldrs-ai/ifctool/issues/21).  Each should be updated to the new version you're building:
 ```
-package.json
 tool/package.json
 lib/package.json
 lib/src/version.js
