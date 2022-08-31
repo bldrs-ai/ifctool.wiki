@@ -35,7 +35,8 @@ Then go to your client project, and switch the import to test the new version fr
 ```
 "@bldrs-ai/ifclib": "^5.2.3",
 ```
-And finally tag as default latest:
+And finally tag as default latest and commit the changes:
 ```
 npm dist-tag add @bldrs-ai/ifclib@5.2.3 latest
+git add . ; git ci -m 'v5.2.3'
 ```
